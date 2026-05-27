@@ -30,7 +30,7 @@ A Gilmore Girls-themed interactive study guide for R programming, built with [We
     - **Skill G: Paris Geller's Bunker**: Debugging (`browser()`, `traceback()`).
     - **Future Syllabus**: A roadmap for advanced R skills (`syllabus.html`).
 - **Master Projects (Tier 4)**: 20 downloadable Capstone projects (`.zip` files containing `.Rmd` and `.csv` files) for comprehensive real-world scenarios.
-- **User Authentication & Progress Sync**: Login system using JWT and bcrypt, with code progress synced to a SQLite database and cached in `localStorage`.
+- **User Authentication & Progress Sync**: Login system using JWT and bcrypt, with code progress synced to a PostgreSQL database and cached in `localStorage`.
 - **Pre-loaded Data**: extensive datasets available for practice (see "Available Data" below).
 - **Instant Feedback**: Visual cues (Success/Warning/Error) and console output.
 - **Cheat Menu**: Quick access to common R functions and package loading.
@@ -95,6 +95,14 @@ Since this project uses ES modules and WebAssembly, it must be served via a loca
 
 - Node.js (required for running the server and running tests).
 
+### Environment Variables
+
+The backend Express server requires the following environment variables:
+
+- **`JWT_SECRET` (Required)**: Secret key used to sign and verify JSON Web Tokens for user authentication.
+- **`DATABASE_URL` (Optional)**: Connection string for the PostgreSQL database. Defaults to `postgresql://localhost/gilmore_db`.
+- **`ALLOWED_ORIGINS` (Optional)**: Comma-separated list of allowed origins for CORS. Defaults to `http://localhost:8000`.
+
 ### Running the Project
 
 1.  Clone the repository.
@@ -105,7 +113,7 @@ Since this project uses ES modules and WebAssembly, it must be served via a loca
     ```
 4.  Start the Node.js Express server:
     ```bash
-    npm start
+    JWT_SECRET=your_secret_key npm start
     ```
 5.  Open your browser and go to `http://localhost:8000`.
 
@@ -123,7 +131,7 @@ The project is designed to be simple and maintainable.
     - `escapeHTML(str)`: Prevents XSS attacks by escaping special characters.
     - `processWebROutput(output)`: Formats WebR output arrays into HTML.
 - `style.css`: Global styles using CSS Variables for theming.
-- `server.js`: Node.js Express server that serves static frontend files and provides API routes for user authentication and saving/loading code progress to/from SQLite.
+- `server.js`: Node.js Express server that serves static frontend files and provides API routes for user authentication and saving/loading code progress to/from PostgreSQL.
 
 ### Testing
 
@@ -131,7 +139,7 @@ The project is designed to be simple and maintainable.
 Verifies the logic in `logic.js` using Node.js native test runner.
 
 ```bash
-npm test
+JWT_SECRET=test-secret npm test
 ```
 
 #### End-to-End Tests
@@ -169,14 +177,16 @@ npx playwright test
 - `about.html`: About page.
 - `login.html`: User login and registration.
 - `server.js`: Node.js Express server to handle API routes and static files.
-- `create_tier4_projects.py`: Python script to dynamically generate zip file challenges.
+- `create_challenges.py`: Python script to dynamically generate challenge zip files for modules.
+- `create_tier4_projects.py`: Python script to dynamically generate zip file challenges for Tier 4.
+- `add_download_buttons.py`: Python script to add download buttons to HTML pages.
 - `verify_frontend.py`: Python Playwright script to verify UI visually and take screenshots.
 - `tests/`: Unit and E2E tests.
 
 ## Tech Stack
 
 - **Frontend**: HTML5, CSS3, JavaScript (ES Modules).
-- **Backend**: Node.js, Express, SQLite3, JWT, bcrypt.
+- **Backend**: Node.js, Express, PostgreSQL, JWT, bcrypt.
 - **R Engine**: [WebR](https://docs.r-wasm.org/webr/latest/) (WASM).
 - **R Packages**: `tidyverse`, `skimr`, `rstatix`, `lubridate`, `stringr`, `purrr`, `rlang`.
 - **Testing**: Node.js Test Runner, Node Playwright (E2E), Python Playwright (Visual Verification).

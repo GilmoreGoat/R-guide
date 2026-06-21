@@ -105,7 +105,7 @@ Since this project uses ES modules and WebAssembly, it must be served via a loca
     ```
 4.  Start the Node.js Express server:
     ```bash
-    npm start
+    JWT_SECRET=your_secret_key npm start
     ```
 5.  Open your browser and go to `http://localhost:8000`.
 
@@ -131,13 +131,14 @@ The project is designed to be simple and maintainable.
 Verifies the logic in `logic.js` using Node.js native test runner.
 
 ```bash
-npm test
+JWT_SECRET=your_secret_key npm test
 ```
 
 #### End-to-End Tests
 Verifies WebR loading and page interactions using Playwright.
 
 ```bash
+JWT_SECRET=test-secret npm start > server.log 2>&1 & sleep 2
 npx playwright test
 ```
 
@@ -169,7 +170,10 @@ npx playwright test
 - `about.html`: About page.
 - `login.html`: User login and registration.
 - `server.js`: Node.js Express server to handle API routes and static files.
+- `add_download_buttons.py`: Python script to add download buttons to project HTML pages.
+- `create_challenges.py`: Python script to dynamically generate module challenge zip files.
 - `create_tier4_projects.py`: Python script to dynamically generate zip file challenges.
+- `fix_fouc.py`: Python script to address Flash of Unstyled Content issues in the HTML pages.
 - `verify_frontend.py`: Python Playwright script to verify UI visually and take screenshots.
 - `tests/`: Unit and E2E tests.
 

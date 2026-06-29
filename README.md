@@ -169,7 +169,10 @@ npx playwright test
 - `about.html`: About page.
 - `login.html`: User login and registration.
 - `server.js`: Node.js Express server to handle API routes and static files.
-- `create_tier4_projects.py`: Python script to dynamically generate zip file challenges.
+- `add_download_buttons.py`: Utility script to add download buttons to the project's HTML pages.
+- `create_challenges.py`: Python script to dynamically generate challenge zip files in the downloads/ directory. Run `python3 create_challenges.py` after modifying.
+- `create_tier4_projects.py`: Python script to dynamically generate Tier 4 project zip files in the downloads/ directory. Run `python3 create_tier4_projects.py` after modifying.
+- `fix_fouc.py`: Utility script to address Flash of Unstyled Content (FOUC) issues in the HTML pages.
 - `verify_frontend.py`: Python Playwright script to verify UI visually and take screenshots.
 - `tests/`: Unit and E2E tests.
 

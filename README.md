@@ -103,9 +103,9 @@ Since this project uses ES modules and WebAssembly, it must be served via a loca
     ```bash
     npm install
     ```
-4.  Start the Node.js Express server:
+4.  Start the Node.js Express server (requires `JWT_SECRET`):
     ```bash
-    npm start
+    JWT_SECRET=your_secret_key npm start
     ```
 5.  Open your browser and go to `http://localhost:8000`.
 
@@ -127,11 +127,13 @@ The project is designed to be simple and maintainable.
 
 ### Testing
 
+The codebase distinguishes between unit tests (suffixed with `.test.js`) and integration or frontend tests (suffixed with `.spec.js`).
+
 #### Unit Tests
-Verifies the logic in `logic.js` using Node.js native test runner.
+Verifies the application logic using the Node.js native test runner. Requires the `JWT_SECRET` environment variable.
 
 ```bash
-npm test
+JWT_SECRET=test-secret npm test
 ```
 
 #### End-to-End Tests
@@ -170,6 +172,9 @@ npx playwright test
 - `login.html`: User login and registration.
 - `server.js`: Node.js Express server to handle API routes and static files.
 - `create_tier4_projects.py`: Python script to dynamically generate zip file challenges.
+- `create_challenges.py`: Python script to generate challenge zip files for the modules.
+- `add_download_buttons.py`: Python utility script to add download buttons to the HTML pages.
+- `fix_fouc.py`: Python utility script to address Flash of Unstyled Content issues in the HTML pages.
 - `verify_frontend.py`: Python Playwright script to verify UI visually and take screenshots.
 - `tests/`: Unit and E2E tests.
 
